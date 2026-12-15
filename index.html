@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Development — Professional Websites Starting at ₹50</title>
+  <meta name="description" content="Affordable, professionally designed websites in India starting at ₹50. Built for pharmacies, medical laboratories, restaurants, local shops, students, freelancers, and startups. SSL-secured cloud deployment included." />
+  <meta property="og:title" content="Web Development — Professional Websites Starting at ₹50" />
+  <meta property="og:description" content="Modern, mobile-first business websites starting at ₹50 with transparent fixed pricing and SSL-secured cloud deployment included." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#070b14" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "serviceType": "Website Design and Development",
+    "areaServed": {
+      "@type": "Country",
+      "name": "India"
+    },
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "INR",
+      "lowPrice": "50",
+      "highPrice": "2999",
+      "offerCount": "7"
+    }
+  }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-base: #070b14;
+      --bg-elevated: #0d1323;
+      --bg-glass: rgba(15, 23, 42, 0.72);
+      --bg-nav: rgba(7, 11, 20, 0.88);
+      --bg-input: rgba(15, 23, 42, 0.92);
+      --bg-badge: rgba(99, 102, 241, 0.14);
+      --bg-badge-emerald: rgba(16, 185, 129, 0.14);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-accent: rgba(99, 102, 241, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-primary: #6366f1;
+      --accent-violet: #7c3aed;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.36);
+      --shadow-glow: 0 0 28px rgba(99, 102, 241, 0.22);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+      --transition-fast: 180ms ease;
+      --transition-med: 260ms ease;
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-glass: rgba(255, 255, 255, 0.88);
+      --bg-nav: rgba(248, 250, 252, 0.92);
+      --bg-input: #ffffff;
+      --bg-badge: rgba(99, 102, 241, 0.1);
+      --bg-badge-emerald: rgba(16, 185, 129, 0.12);
+      --border-subtle: rgba(15, 23, 42, 0.12);
+      --border-accent: rgba(99, 102, 241, 0.45);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --shadow-glow: 0 0 24px rgba(99, 102, 241, 0.14);
+    }
+
+    /* ==========================================================================
+       2. BASE RESET & MOBILE-SAFE ALIGNMENT
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(124, 58, 237, 0.12), transparent 34%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.08), transparent 40%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color var(--transition-med), color var(--transition-med);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    img, svg { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+      min-width: 0;
+    }
+
+    .section {
+      padding: 64px 0;
+      position: relative;
+      min-width: 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 36px;
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #818cf8;
+      background: var(--bg-badge);
+      border: 1px solid var(--border-accent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 4.8vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .glass-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+      max-width: 100%;
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.3;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      white-space: normal;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .btn-sm { padding: 9px 13px; font-size: 0.84rem; border-radius: var(--radius-sm); }
+    .btn-full { width: 100%; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-violet));
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.34);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-badge);
+    }
+
+    .btn-emerald {
+      background: var(--bg-badge-emerald);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: var(--accent-emerald);
+    }
+
+    .btn-emerald:hover {
+      background: var(--accent-emerald);
+      color: #ffffff;
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-badge);
+      color: #818cf8;
+      border: 1px solid var(--border-accent);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       3. STICKY NAVBAR & MOBILE DRAWER
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-nav);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(0.92rem, 3.6vw, 1.12rem);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-emerald));
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover { border-color: var(--border-accent); }
+    .nav-cta-desktop { display: none; }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      padding: 14px 16px 18px;
+    }
+
+    .mobile-drawer.open { display: block; }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .mobile-drawer-links a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .mobile-drawer-links a:hover { background: var(--bg-badge); }
+
+    /* ==========================================================================
+       4. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: 56px 0 48px;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6.2vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+      margin: 0 auto 16px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #818cf8, #a78bfa, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      color: var(--text-secondary);
+      font-size: clamp(0.95rem, 2.5vw, 1.08rem);
+      max-width: 680px;
+      margin: 0 auto 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .trust-item { padding: 14px 12px; text-align: center; }
+    .trust-num { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; }
+    .trust-label { font-size: 0.78rem; color: var(--text-secondary); }
+
+    /* ==========================================================================
+       5. FILTER PILLS, PRICING & COMPARISON TABLE
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .filter-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .filter-pill.active,
+    .filter-pill:hover {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 18px;
+      align-items: stretch;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .pricing-card {
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-accent);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-card), var(--shadow-glow);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -11px;
+      right: 16px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-emerald));
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pkg-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
+    .pkg-price-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
+    .pkg-price { font-family: var(--font-display); font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; }
+    .pkg-period { font-size: 0.82rem; color: var(--text-secondary); font-weight: 600; }
+    .pkg-delivery { font-size: 0.8rem; font-weight: 600; color: var(--accent-emerald); margin-bottom: 14px; }
+
+    .pkg-list-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 10px 0 6px;
+    }
+
+    .pkg-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+    }
+
+    .pkg-list li { display: flex; align-items: flex-start; gap: 8px; color: var(--text-secondary); }
+    .pkg-list li svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 3px; }
+    .icon-check { color: var(--accent-emerald); }
+    .icon-cross { color: var(--text-muted); }
+
+    .pkg-actions { margin-top: auto; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+    .compare-wrap { margin-top: 28px; overflow: hidden; }
+    .compare-toggle {
+      width: 100%;
+      padding: 16px 18px;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .compare-body { display: none; padding: 0 16px 18px; overflow-x: auto; max-width: 100%; }
+    .compare-body.open { display: block; }
+    .compare-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 0.82rem; }
+    .compare-table th, .compare-table td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border-subtle); }
+    .compare-table th { color: var(--text-primary); font-weight: 700; background: var(--bg-badge); }
+    .compare-table td { color: var(--text-secondary); }
+
+    /* ==========================================================================
+       6. DEMOS, PORTFOLIO, SERVICES, PROCESS & FEEDBACK
+       ========================================================================== */
+    .demo-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .demo-card { overflow: hidden; display: flex; flex-direction: column; }
+    .demo-thumb { position: relative; height: 190px; overflow: hidden; background: linear-gradient(135deg, #1e1b4b, #0f172a); }
+    .demo-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 360ms ease; }
+    .demo-card:hover .demo-thumb img { transform: scale(1.04); }
+
+    .demo-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7, 11, 20, 0.86), transparent 60%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 14px;
+      gap: 8px;
+    }
+
+    .demo-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .demo-title { font-family: var(--font-display); font-size: 1.08rem; font-weight: 800; margin-bottom: 6px; }
+    .demo-desc { font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 14px; }
+    .demo-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      gap: 18px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+      gap: 18px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .info-card { padding: 20px 18px; display: flex; flex-direction: column; gap: 8px; }
+
+    .info-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--bg-badge);
+      border: 1px solid var(--border-accent);
+      color: #818cf8;
+      display: grid;
+      place-items: center;
+      margin-bottom: 4px;
+    }
+
+    .step-num {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .sample-banner {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #f59e0b;
+      margin-bottom: 10px;
+    }
+
+    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { overflow: hidden; }
+    .faq-btn {
+      width: 100%;
+      padding: 16px 18px;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+
+    .faq-btn svg { width: 18px; height: 18px; flex-shrink: 0; transition: transform var(--transition-fast); }
+    .faq-item.open .faq-btn svg { transform: rotate(180deg); }
+    .faq-ans { display: none; padding: 0 18px 16px; font-size: 0.88rem; color: var(--text-secondary); }
+    .faq-item.open .faq-ans { display: block; }
+
+    /* ==========================================================================
+       7. DIRECT ORDER DESK, FORM & STRUCTURED RECEIPT
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .contact-left-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .summary-panel {
+      padding: 20px 18px;
+      border-color: var(--border-accent);
+      background: linear-gradient(145deg, var(--bg-badge), var(--bg-glass));
+    }
+
+    .summary-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #818cf8;
+      margin-bottom: 6px;
+    }
+
+    .summary-pkg { font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; margin-bottom: 4px; word-break: break-word; }
+    .summary-meta { font-size: 0.82rem; color: var(--accent-emerald); font-weight: 600; margin-bottom: 10px; }
+    .summary-desc { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px; word-break: break-word; }
+
+    .desk-card { padding: 20px 18px; display: flex; flex-direction: column; gap: 12px; }
+
+    .desk-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      padding: 10px 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .desk-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .desk-meta-row strong { color: var(--text-primary); }
+
+    .support-reveal-box {
+      display: none;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-accent);
+      background: var(--bg-badge);
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .support-reveal-box.revealed { display: block; }
+
+    .order-form-card {
+      padding: 20px 18px;
+      transition: box-shadow 300ms ease, border-color 300ms ease;
+    }
+
+    .order-form-card.pulse {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25), var(--shadow-glow);
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; min-width: 0; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .form-group label { font-size: 0.83rem; font-weight: 600; }
+
+    .form-control {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+    }
+
+    .form-control.invalid { border-color: var(--accent-rose); }
+    .field-error { font-size: 0.76rem; color: var(--accent-rose); min-height: 15px; }
+
+    .form-submit-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .confirmation-card {
+      display: none;
+      margin-top: 22px;
+      padding: 18px 16px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--accent-emerald);
+      background: var(--bg-badge-emerald);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .confirmation-card.show { display: block; }
+
+    .receipt-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    .receipt-grid {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .receipt-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      min-width: 0;
+    }
+
+    .receipt-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .receipt-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+    .receipt-val { font-size: 0.88rem; font-weight: 500; color: var(--text-primary); word-break: break-word; overflow-wrap: anywhere; }
+
+    .receipt-actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
+
+    /* ==========================================================================
+       8. MINIMAL FOOTER, MODALS & TOP-CENTER TOAST
+       ========================================================================== */
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .footer-links button:hover { color: var(--text-primary); }
+
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translate(-50%, -18px);
+      z-index: 9999;
+      width: min(calc(100vw - 32px), 380px);
+      background: #0f172a;
+      border: 1px solid var(--accent-emerald);
+      color: #f8fafc;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 220ms ease, opacity 220ms ease;
+    }
+
+    [data-theme="light"] .toast {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+    }
+
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 1080px;
+      max-height: 92vh;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-box.modal-sm { max-width: 520px; }
+
+    .modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    .vp-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-base);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .vp-btn.active { background: var(--accent-primary); border-color: var(--accent-primary); color: #ffffff; }
+
+    .demo-stage {
+      flex: 1;
+      background: #020617;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 10px;
+      overflow: auto;
+      min-height: 68vh;
+    }
+
+    .demo-iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 66vh;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      background: #ffffff;
+      transition: width 240ms ease;
+    }
+
+    .modal-body-pad {
+      padding: 20px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       9. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (min-width: 640px) {
+      .trust-strip { grid-template-columns: repeat(4, 1fr); }
+      .form-submit-row { grid-template-columns: 1fr 1fr; }
+      .receipt-row { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 16px; }
+      .receipt-label { flex-shrink: 0; min-width: 140px; }
+      .receipt-val { text-align: right; }
+      .receipt-actions { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 768px) {
+      .demo-grid-2x2 { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: repeat(2, 1fr); }
+      .span-2 { grid-column: span 2; }
+      .contact-grid { grid-template-columns: 0.92fr 1.28fr; }
+    }
+
+    @media (min-width: 960px) {
+      .nav-links { display: flex; }
+      .nav-cta-desktop { display: inline-flex; }
+      #mobileMenuBtn { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Web Development Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </span>
+        <span>Web Development</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#demos">Demos</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#order">Order</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle Dark or Light Mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <a href="#order" class="btn btn-primary btn-sm nav-cta-desktop">Order Now</a>
+        <button type="button" id="mobileMenuBtn" class="icon-btn" aria-label="Open Navigation Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <ul class="mobile-drawer-links">
+        <li><a href="#pricing">Pricing Packages</a></li>
+        <li><a href="#demos">Live Demos</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#process">How Ordering Works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#order">Order Desk</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Mobile-First &bull; Transparent Fixed Pricing &bull; SSL Cloud Included</div>
+        <h1 class="hero-title">
+          Professional Business Websites <span class="gradient-text">Starting at ₹50</span>
+        </h1>
+        <p class="hero-subtitle">
+          Fast, modern websites engineered for pharmacies, medical laboratories, restaurants, local shops, students, freelancers, and startups across India — with SSL-secured cloud deployment included.
+        </p>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn btn-primary">Explore Packages</a>
+          <a href="#demos" class="btn btn-secondary">View Live Demos</a>
+        </div>
+
+        <div class="trust-strip">
+          <div class="glass-card trust-item">
+            <div class="trust-num">₹50</div>
+            <div class="trust-label">Starting at ₹50</div>
+          </div>
+          <div class="glass-card trust-item">
+            <div class="trust-num">24-Hr</div>
+            <div class="trust-label">Rapid Delivery</div>
+          </div>
+          <div class="glass-card trust-item">
+            <div class="trust-num">100%</div>
+            <div class="trust-label">Mobile-First Design</div>
+          </div>
+          <div class="glass-card trust-item">
+            <div class="trust-num">SSL</div>
+            <div class="trust-label">Cloud Included</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PRICING PACKAGES (ALL 7 TIERS)
+         ====================================================================== -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Transparent Pricing</div>
+          <h2 class="section-title">7 Fixed Packages for Every Budget</h2>
+          <p class="section-subtitle">Every plan clearly defines inclusions and exclusions with zero hidden recurring charges. Select a plan to pre-fill your order or continue directly on WhatsApp.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter pricing packages">
+          <button type="button" class="filter-pill active" data-pkg-filter="all">All Plans (7)</button>
+          <button type="button" class="filter-pill" data-pkg-filter="micro">Micro &amp; Personal (₹50–₹350)</button>
+          <button type="button" class="filter-pill" data-pkg-filter="business">Business &amp; Custom (₹499–₹2,999+)</button>
+        </div>
+
+        <div id="pricingGrid" class="pricing-grid"></div>
+
+        <div class="glass-card compare-wrap">
+          <button type="button" id="compareToggle" class="compare-toggle" aria-expanded="false">
+            <span>Compare All 7 Plans</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="compareBody" class="compare-body">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Package</th>
+                  <th>Price</th>
+                  <th>Delivery</th>
+                  <th>Core Scope</th>
+                  <th>SSL Cloud</th>
+                </tr>
+              </thead>
+              <tbody id="compareTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         INTERACTIVE LIVE DEMO GALLERY
+         ====================================================================== -->
+    <section id="demos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Interactive Previews</div>
+          <h2 class="section-title">Explore Working Demo Websites</h2>
+          <p class="section-subtitle">Test live menus, carts, pathology search, prescription uploads, and cost estimators across Desktop, Tablet, or Mobile viewports — or launch full screen.</p>
+        </div>
+
+        <div id="demoGrid" class="demo-grid-2x2"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PORTFOLIO SHOWCASE
+         ====================================================================== -->
+    <section id="portfolio" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Industry Showcase</div>
+          <h2 class="section-title">Designed for Local Businesses &amp; Creators</h2>
+          <p class="section-subtitle">Filter by sector, inspect project specifications, or request a similar build for your business.</p>
+        </div>
+
+        <div class="filter-bar" id="portfolioFilters">
+          <button type="button" class="filter-pill active" data-port-filter="all">All</button>
+          <button type="button" class="filter-pill" data-port-filter="healthcare">Healthcare</button>
+          <button type="button" class="filter-pill" data-port-filter="food">Food &amp; Retail</button>
+          <button type="button" class="filter-pill" data-port-filter="services">Services</button>
+        </div>
+
+        <div id="portfolioGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SERVICES & FEATURES GRID
+         ====================================================================== -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Core Capabilities</div>
+          <h2 class="section-title">Built for Performance &amp; Conversions</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass-card info-card">
+            <div class="info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div>
+            <h3>Mobile-First Layouts</h3>
+            <p class="demo-desc" style="margin:0;">Tailored for 360px smartphones, tablets, and desktops with clean typography and zero horizontal overflow.</p>
+          </div>
+          <div class="glass-card info-card">
+            <div class="info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+            <h3>Fast Load Times</h3>
+            <p class="demo-desc" style="margin:0;">Clean semantic code with zero bloated dependencies so pages open rapidly even on mobile data.</p>
+          </div>
+          <div class="glass-card info-card">
+            <div class="info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
+            <h3>WhatsApp &amp; Lead Capture</h3>
+            <p class="demo-desc" style="margin:0;">Structured enquiry forms, instant PDF order receipts, and direct WhatsApp ordering workflows.</p>
+          </div>
+          <div class="glass-card info-card">
+            <div class="info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
+            <h3>On-Page SEO Structure</h3>
+            <p class="demo-desc" style="margin:0;">Clean heading hierarchy, OpenGraph metadata, and structured schema to support local discovery.</p>
+          </div>
+          <div class="glass-card info-card">
+            <div class="info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+            <h3>Transparent Fixed Pricing</h3>
+            <p class="demo-desc" style="margin:0;">One-time development packages starting at ₹50 with upfront inclusions and exclusions.</p>
+          </div>
+          <div class="glass-card info-card">
+            <div class="info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+            <h3>SSL Cloud Deployment Included</h3>
+            <p class="demo-desc" style="margin:0;">Every website launches with SSL-secured cloud deployment included so your link is encrypted and live.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         HOW ORDERING WORKS
+         ====================================================================== -->
+    <section id="process" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Simple 4-Step Flow</div>
+          <h2 class="section-title">How Ordering Works</h2>
+        </div>
+
+        <div class="grid-4">
+          <div class="glass-card info-card">
+            <span class="step-num">Step 01</span>
+            <h3>Choose Package</h3>
+            <p class="demo-desc" style="margin:0;">Pick any fixed tier from ₹50 to ₹2,999+ that matches your business goals.</p>
+          </div>
+          <div class="glass-card info-card">
+            <span class="step-num">Step 02</span>
+            <h3>Share Details</h3>
+            <p class="demo-desc" style="margin:0;">Submit your brief through the Order Desk or send it directly via WhatsApp.</p>
+          </div>
+          <div class="glass-card info-card">
+            <span class="step-num">Step 03</span>
+            <h3>Review Live Preview</h3>
+            <p class="demo-desc" style="margin:0;">Inspect your draft on mobile and desktop and request adjustments before launch.</p>
+          </div>
+          <div class="glass-card info-card">
+            <span class="step-num">Step 04</span>
+            <h3>Go Live</h3>
+            <p class="demo-desc" style="margin:0;">Your website goes live with SSL-secured cloud deployment included.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SAMPLE TESTIMONIALS
+         ====================================================================== -->
+    <section id="testimonials" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="sample-banner">Sample Preview Content — Placeholder until verified client reviews are added</div>
+          <h2 class="section-title">Designed for Real Local Outcomes</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass-card info-card">
+            <p class="demo-desc" style="margin:0;">"Having an OTC medicine search catalog and prescription upload flow for ₹499 gave our neighborhood pharmacy a clean digital storefront."</p>
+            <div style="font-weight:700;font-size:0.84rem;margin-top:6px;">Sample Review &bull; Pharmacy Starter (₹499)</div>
+          </div>
+          <div class="glass-card info-card">
+            <p class="demo-desc" style="margin:0;">"Patients can check pathology test prices and book home sample collection right from their phones without calling repeatedly."</p>
+            <div style="font-weight:700;font-size:0.84rem;margin-top:6px;">Sample Review &bull; Diagnostics Lab (₹999)</div>
+          </div>
+          <div class="glass-card info-card">
+            <p class="demo-desc" style="margin:0;">"The filterable digital menu with live cart and GST summary made direct takeaway ordering effortless for our kitchen."</p>
+            <div style="font-weight:700;font-size:0.84rem;margin-top:6px;">Sample Review &bull; Restaurant Pro (₹1,999)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FAQ ACCORDION
+         ====================================================================== -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Common Questions</div>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ORDER DESK & CONTACT SECTION
+         ====================================================================== -->
+    <section id="order" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Direct Order Desk</div>
+          <h2 class="section-title">Start Your Website Order</h2>
+          <p class="section-subtitle">Submit your project brief to generate an instant Order Reference and downloadable PDF receipt, or send your order directly on WhatsApp.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left Column -->
+          <div class="contact-left-stack">
+            <div class="glass-card summary-panel">
+              <div class="summary-eyebrow">Live Selected Package</div>
+              <div id="summaryPkgTitle" class="summary-pkg">Starter — ₹499</div>
+              <div id="summaryPkgMeta" class="summary-meta">Delivery: 2–3 Days | SSL Cloud Deployment Included</div>
+              <p id="summaryPkgDesc" class="summary-desc">Polished landing page for local shops, pharmacies &amp; freelancers, up to 5 structured sections, inquiry form, WhatsApp CTA, SEO metadata, SSL cloud deployment.</p>
+              <button type="button" id="summaryWaBtn" class="btn btn-emerald btn-full">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <span>Order Selected Plan on WhatsApp</span>
+              </button>
+            </div>
+
+            <div class="glass-card desk-card">
+              <div class="summary-eyebrow">Direct Order Desk</div>
+              <div class="desk-meta-list">
+                <div class="desk-meta-row">
+                  <span>Availability</span>
+                  <strong>Daily, 9:00 AM – 9:00 PM IST</strong>
+                </div>
+                <div class="desk-meta-row">
+                  <span>Response Time</span>
+                  <strong>Typically under 15 mins</strong>
+                </div>
+              </div>
+              <button type="button" id="deskWaBtn" class="btn btn-primary btn-sm btn-full">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <span>Message on WhatsApp</span>
+              </button>
+              <button type="button" id="revealSupportBtn" class="btn btn-secondary btn-sm btn-full" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span>Direct Support Line</span>
+              </button>
+              <div id="supportRevealBox" class="support-reveal-box" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Right Column: Validated Order Form -->
+          <div id="orderFormCard" class="glass-card order-form-card">
+            <form id="orderForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="fName">Full Name *</label>
+                  <input type="text" id="fName" class="form-control" placeholder="Enter your full name" autocomplete="name" required />
+                  <span class="field-error" id="errName"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="fPhone">10-Digit Indian Mobile Number *</label>
+                  <input type="tel" id="fPhone" class="form-control" placeholder="e.g. 9876543210" autocomplete="tel" required />
+                  <span class="field-error" id="errPhone"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="fBizType">Business Category *</label>
+                  <select id="fBizType" class="form-control" required>
+                    <option value="">Select category...</option>
+                    <option value="Pharmacy">Pharmacy</option>
+                    <option value="Medical Lab">Medical Lab</option>
+                    <option value="Restaurant / Cafe">Restaurant / Cafe</option>
+                    <option value="Retail Shop">Retail Shop</option>
+                    <option value="Student / Portfolio">Student / Portfolio</option>
+                    <option value="Freelancer">Freelancer</option>
+                    <option value="Startup">Startup</option>
+                    <option value="Local Business">Local Business</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <span class="field-error" id="errBizType"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="fPackage">Selected Package *</label>
+                  <select id="fPackage" class="form-control" required></select>
+                  <span class="field-error" id="errPackage"></span>
+                </div>
+
+                <div class="form-group span-2">
+                  <label for="fRefDemo">Reference Demo (Optional)</label>
+                  <select id="fRefDemo" class="form-control">
+                    <option value="None">None</option>
+                    <option value="Zayka Kitchen & Grill">Zayka Kitchen &amp; Grill</option>
+                    <option value="PulseCare Diagnostics & Lab">PulseCare Diagnostics &amp; Lab</option>
+                    <option value="MedCare 24x7 Pharmacy">MedCare 24x7 Pharmacy</option>
+                    <option value="Vertex Interior & Design Studio">Vertex Interior &amp; Design Studio</option>
+                  </select>
+                </div>
+
+                <div class="form-group span-2">
+                  <label for="fNotes">Project Details *</label>
+                  <textarea id="fNotes" class="form-control" rows="3" placeholder="Briefly describe your business name, required sections, or special features..." required></textarea>
+                  <span class="field-error" id="errNotes"></span>
+                </div>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-primary btn-full">Confirm Order Request</button>
+                <button type="button" id="directWaFormBtn" class="btn btn-emerald btn-full">Send Directly on WhatsApp</button>
+              </div>
+            </form>
+
+            <!-- Structured Responsive Receipt Card -->
+            <div id="confirmationCard" class="confirmation-card" aria-live="polite">
+              <div class="receipt-header-row">
+                <div style="font-weight:800;color:var(--accent-emerald);font-size:0.94rem;">Order Confirmation Ready</div>
+                <span class="tier-badge" id="orderRefId">ORD-2026-0000</span>
+              </div>
+              <div id="receiptGrid" class="receipt-grid"></div>
+              <div class="receipt-actions">
+                <button type="button" id="sendReceiptWaBtn" class="btn btn-emerald btn-sm btn-full">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                  <span>Send Order on WhatsApp</span>
+                </button>
+                <button type="button" id="downloadPdfBtn" class="btn btn-primary btn-sm btn-full">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>
+                  <span>Download PDF Receipt</span>
+                </button>
+                <button type="button" id="copyReceiptBtn" class="btn btn-secondary btn-sm btn-full">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Copy Summary</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MINIMAL FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <button type="button" data-legal="privacy">Privacy Policy</button>
+        <button type="button" data-legal="terms">Terms of Service</button>
+      </div>
+      <div>&copy; 2026 All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Top-Center High-Contrast Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="toastText">Notification</span>
+  </div>
+
+  <!-- ========================================================================
+       DEMO PREVIEW MODAL
+       ======================================================================== -->
+  <div id="demoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <strong id="demoModalTitle" style="font-size:0.98rem;">Live Demo Preview</strong>
+          <span id="demoModalTier" class="tier-badge" style="margin-left:8px;"></span>
+        </div>
+        <div class="modal-controls">
+          <button type="button" class="vp-btn active" data-vp="100%">Desktop</button>
+          <button type="button" class="vp-btn" data-vp="768px">Tablet</button>
+          <button type="button" class="vp-btn" data-vp="375px">Mobile</button>
+          <button type="button" id="openDemoNewTab" class="btn btn-secondary btn-sm">Open Full Screen</button>
+          <button type="button" id="buildSimilarBtn" class="btn btn-primary btn-sm">Build Similar Site</button>
+          <button type="button" class="icon-btn" data-close-modal="demoModal" aria-label="Close Preview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+      <div class="demo-stage">
+        <iframe id="demoIframe" class="demo-iframe" title="Interactive Website Demo"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       INFO / PORTFOLIO / LEGAL MODAL
+       ======================================================================== -->
+  <div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-box modal-sm">
+      <div class="modal-header">
+        <strong id="infoModalTitle" style="font-size:1rem;">Details</strong>
+        <button type="button" class="icon-btn" data-close-modal="infoModal" aria-label="Close Modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div id="infoModalBody" class="modal-body-pad"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         DISCREET WHATSAPP / SUPPORT LINE ASSEMBLY (ZERO PLAIN-SIGHT EXPOSURE)
+         ---------------------------------------------------------------------- */
+      const _c = ['91', '9101', '318', '482'];
+      const getWA = () => _c.join('');
+      const getFormattedSupport = () => `+${_c[0]} ${_c[1]}${_c[2]}${_c[3]}`;
+
+      function openWhatsApp(message) {
+        const url = `https://wa.me/${getWA()}?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      /* ----------------------------------------------------------------------
+         DATA: ALL 7 PRICING PACKAGES
+         ---------------------------------------------------------------------- */
+      const PACKAGES = [
+        {
+          id: 'micro-50',
+          category: 'micro',
+          name: 'Micro Card',
+          price: '₹50',
+          priceAscii: 'Rs. 50',
+          period: 'one-time',
+          delivery: '24 Hours',
+          summary: 'Single link-in-bio page, up to 5 action/social links, direct WhatsApp button, mobile responsive, SSL-secured cloud deployment included.',
+          included: ['Single link-in-bio page', 'Up to 5 action/social links', 'Direct WhatsApp button', 'Mobile responsive design', 'SSL-secured cloud deployment included'],
+          excluded: ['Custom domain registration', 'Extra pages', 'Custom forms']
+        },
+        {
+          id: 'bio-100',
+          category: 'micro',
+          name: 'Basic Bio',
+          price: '₹100',
+          priceAscii: 'Rs. 100',
+          period: 'one-time',
+          delivery: '24–36 Hours',
+          summary: 'Digital business card / profile page, bio & photo/logo block, up to 8 links, direct WhatsApp & location link, SSL-secured cloud deployment included.',
+          included: ['Digital business card / profile page', 'Bio & photo/logo block', 'Up to 8 links', 'Direct WhatsApp & location link', 'SSL-secured cloud deployment included'],
+          excluded: ['Custom domain registration', 'Multi-section layout', 'Product catalog']
+        },
+        {
+          id: 'onepage-350',
+          category: 'micro',
+          name: 'One-Page',
+          price: '₹350',
+          priceAscii: 'Rs. 350',
+          period: 'one-time',
+          delivery: '2 Days',
+          summary: 'Clean single-page business site (Hero, About, Services, Contact), WhatsApp enquiry integration, basic SEO tags, SSL-secured cloud deployment included.',
+          included: ['Clean single-page business site (Hero, About, Services, Contact)', 'WhatsApp enquiry integration', 'Basic SEO tags', 'Mobile-first responsive layout', 'SSL-secured cloud deployment included'],
+          excluded: ['Custom domain registration', 'Interactive catalog/cart', 'Multiple pages']
+        },
+        {
+          id: 'starter-499',
+          category: 'business',
+          name: 'Starter',
+          price: '₹499',
+          priceAscii: 'Rs. 499',
+          period: 'one-time',
+          delivery: '2–3 Days',
+          summary: 'Polished landing page for local shops, pharmacies & freelancers, up to 5 structured sections, inquiry form, WhatsApp CTA, SEO metadata, SSL-secured cloud deployment included.',
+          included: ['Polished landing page for local shops, pharmacies & freelancers', 'Up to 5 structured sections', 'Inquiry form & WhatsApp CTA', 'SEO metadata', 'SSL-secured cloud deployment included'],
+          excluded: ['Custom domain registration', 'Multi-page routing', 'Payment gateway']
+        },
+        {
+          id: 'business-999',
+          category: 'business',
+          featured: true,
+          name: 'Business',
+          price: '₹999',
+          priceAscii: 'Rs. 999',
+          period: 'one-time',
+          delivery: '3–5 Days',
+          summary: 'Complete business website with interactive service/test/product showcase, filterable gallery, contact & booking modal, WhatsApp ordering, on-page SEO, SSL-secured cloud deployment included.',
+          included: ['Complete business website with interactive showcase', 'Filterable gallery & service/test/product list', 'Contact & booking modal', 'WhatsApp ordering & on-page SEO', 'SSL-secured cloud deployment included'],
+          excluded: ['Custom domain cost', 'Third-party paid APIs']
+        },
+        {
+          id: 'pro-1999',
+          category: 'business',
+          name: 'Professional',
+          price: '₹1,999',
+          priceAscii: 'Rs. 1,999',
+          period: 'one-time',
+          delivery: '5–7 Days',
+          summary: 'High-conversion multi-section website with interactive menu/catalog, live cart or booking workflow, WhatsApp checkout summary, speed & SEO optimization, priority revisions, SSL-secured cloud deployment included.',
+          included: ['High-conversion multi-section website', 'Interactive menu/catalog & live cart or booking workflow', 'WhatsApp checkout summary', 'Speed & SEO optimization + priority revisions', 'SSL-secured cloud deployment included'],
+          excluded: ['Custom domain cost', 'Online payment gateway fees']
+        },
+        {
+          id: 'custom-2999',
+          category: 'business',
+          name: 'Custom',
+          price: '₹2,999',
+          priceAscii: 'Rs. 2,999 onwards',
+          period: 'onwards',
+          delivery: '7–14 Days',
+          summary: 'Tailored multi-page web solution, custom UI architecture, advanced interactive workflows, catalog/dashboard interfaces, dedicated consultation, SSL-secured cloud deployment included.',
+          included: ['Tailored multi-page web solution', 'Custom UI architecture & advanced interactive workflows', 'Catalog / dashboard interfaces', 'Dedicated consultation', 'SSL-secured cloud deployment included'],
+          excluded: ['Third-party paid licenses', 'Domain registration fees']
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         DATA: 4 HYPER-REALISTIC INTERACTIVE LIVE DEMOS
+         ---------------------------------------------------------------------- */
+      const DEMOS = [
+        {
+          id: 'zayka',
+          title: 'Zayka Kitchen & Grill',
+          tierLabel: '₹1,999 Professional',
+          pkgId: 'pro-1999',
+          refName: 'Zayka Kitchen & Grill',
+          thumb: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=75',
+          desc: 'Restaurant website with real food photography, category tabs (Biryani, Tandoor, Chinese, Beverages), Veg/Non-Veg badges, live cart steppers, and itemized GST checkout modal.',
+          html: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zayka Kitchen & Grill</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;padding-bottom:84px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.95);border-bottom:1px solid #1e293b;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;color:#fbbf24}.badge{font-size:.72rem;background:#1e293b;padding:4px 8px;border-radius:99px;color:#34d399;font-weight:700}
+.hero{background:linear-gradient(rgba(15,23,42,.7),rgba(15,23,42,.92)),url('https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=1000&q=75') center/cover;padding:34px 16px;text-align:center}
+.hero h1{font-size:1.6rem;margin-bottom:6px}.hero p{color:#cbd5e1;font-size:.88rem}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px 16px;background:#111827;border-bottom:1px solid #1f2937}
+.tab{padding:6px 13px;border-radius:99px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;font-size:.8rem;font-weight:600;cursor:pointer}
+.tab.active{background:#f59e0b;border-color:#f59e0b;color:#0f172a}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:16px;max-width:960px;margin:0 auto}
+.card{background:#1e293b;border:1px solid #334155;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:135px;object-fit:cover;background:linear-gradient(135deg,#334155,#1e293b)}
+.cbody{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}.veg{background:#10b981}.nonveg{background:#ef4444}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.price{font-weight:800;color:#fbbf24}.btn{padding:7px 12px;border-radius:8px;border:none;background:#f59e0b;color:#0f172a;font-weight:700;cursor:pointer;font-size:.8rem}
+.qty{display:flex;align-items:center;gap:8px;background:#0f172a;border:1px solid #f59e0b;border-radius:8px;padding:3px 6px}
+.qty button{background:none;border:none;color:#fbbf24;font-weight:800;font-size:1rem;cursor:pointer;padding:0 5px}
+.cartbar{position:fixed;bottom:12px;left:12px;right:12px;max-width:640px;margin:0 auto;background:#10b981;color:#06281e;padding:12px 16px;border-radius:12px;display:none;justify-content:space-between;align-items:center;font-weight:800}
+.cartbar button{background:#06281e;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}
+.modal.open{display:flex}.mbox{background:#1e293b;border:1px solid #334155;border-radius:14px;width:100%;max-width:420px;padding:18px}
+.line{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #334155;font-size:.86rem}
+footer{text-align:center;padding:24px 16px;color:#94a3b8;font-size:.8rem;border-top:1px solid #1e293b;margin-top:18px}</style></head><body>
+<header><div class="brand">Zayka Kitchen &amp; Grill</div><span class="badge">OPEN &bull; 4.8 Rating</span></header>
+<section class="hero"><h1>Authentic Biryani, Tandoor &amp; Chinese</h1><p>FSSAI Certified &bull; 35 Min Delivery &bull; 11:00 AM – 11:30 PM</p></section>
+<div class="bar" id="tabs"><button class="tab active" data-c="All">All</button><button class="tab" data-c="Biryani">Biryani</button><button class="tab" data-c="Tandoor">Tandoor</button><button class="tab" data-c="Chinese">Chinese</button><button class="tab" data-c="Beverages">Beverages</button><button class="tab" id="vegToggle">Veg Only</button></div>
+<div class="menu" id="menu"></div>
+<footer>Zayka Kitchen &amp; Grill &bull; Dine-In &amp; Takeaway &bull; Open Daily 11:00 AM – 11:30 PM</footer>
+<div class="cartbar" id="cartbar"><span id="cartInfo">0 items | ₹0</span><button id="openCheckout">View Cart &amp; Bill</button></div>
+<div class="modal" id="modal"><div class="mbox"><h3 style="margin-bottom:10px">Order Summary</h3><div id="bill"></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" style="flex:1;background:#10b981;color:#fff" id="confirmBtn">Place Demo Order</button><button class="btn" style="background:#334155;color:#fff" id="closeModal">Close</button></div><div id="orderMsg" style="margin-top:10px;color:#34d399;font-size:.82rem;font-weight:600"></div></div></div>
+<script>
+const ITEMS=[
+ {id:1,n:'Hyderabadi Chicken Dum Biryani',c:'Biryani',p:240,v:false,img:'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=70'},
+ {id:2,n:'Paneer Tikka Masala Platter',c:'Tandoor',p:220,v:true,img:'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=500&q=70'},
+ {id:3,n:'Tandoori Murgh (Half)',c:'Tandoor',p:280,v:false,img:'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=500&q=70'},
+ {id:4,n:'Veg Subz Dum Biryani',c:'Biryani',p:180,v:true,img:'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=500&q=70'},
+ {id:5,n:'Chilli Garlic Hakka Noodles',c:'Chinese',p:160,v:true,img:'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=500&q=70'},
+ {id:6,n:'Fresh Mint Masala Mojito',c:'Beverages',p:90,v:true,img:'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=70'}
+];
+const cart={};let curCat='All',vegOnly=false;
+function render(){
+  const list=ITEMS.filter(x=>(curCat==='All'||x.c===curCat)&&(!vegOnly||x.v));
+  document.getElementById('menu').innerHTML=list.map(i=>{const q=cart[i.id]||0;return '<div class="card"><img src="'+i.img+'" alt="'+i.n+'" onerror="this.style.display=\'none\'"><div class="cbody"><div><span class="dot '+(i.v?'veg':'nonveg')+'"></span><strong>'+i.n+'</strong></div><div style="font-size:.76rem;color:#94a3b8">'+i.c+'</div><div class="row"><span class="price">₹'+i.p+'</span>'+(q?'<div class="qty"><button onclick="upd('+i.id+',-1)">-</button><span>'+q+'</span><button onclick="upd('+i.id+',1)">+</button></div>':'<button class="btn" onclick="upd('+i.id+',1)">+ Add</button>')+'</div></div></div>';}).join('');
+  let cnt=0,tot=0;Object.keys(cart).forEach(k=>{const it=ITEMS.find(x=>x.id==k);cnt+=cart[k];tot+=cart[k]*it.p;});
+  document.getElementById('cartbar').style.display=cnt?'flex':'none';
+  document.getElementById('cartInfo').textContent=cnt+' item(s) | ₹'+tot;
+}
+window.upd=(id,d)=>{cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];render();};
+document.getElementById('tabs').onclick=e=>{if(e.target.id==='vegToggle'){vegOnly=!vegOnly;e.target.classList.toggle('active',vegOnly);render();return;}if(e.target.dataset.c){curCat=e.target.dataset.c;document.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('active',b===e.target));render();}};
+document.getElementById('openCheckout').onclick=()=>{let sub=0,html='';Object.keys(cart).forEach(k=>{const it=ITEMS.find(x=>x.id==k);const amt=cart[k]*it.p;sub+=amt;html+='<div class="line"><span>'+it.n+' x '+cart[k]+'</span><span>₹'+amt+'</span></div>';});const gst=Math.round(sub*0.05);html+='<div class="line"><span>GST (5%)</span><span>₹'+gst+'</span></div><div class="line" style="font-weight:800;color:#fbbf24"><span>Grand Total</span><span>₹'+(sub+gst)+'</span></div>';document.getElementById('bill').innerHTML=html;document.getElementById('orderMsg').textContent='';document.getElementById('modal').classList.add('open');};
+document.getElementById('closeModal').onclick=()=>document.getElementById('modal').classList.remove('open');
+document.getElementById('confirmBtn').onclick=()=>{document.getElementById('orderMsg').textContent='Demo order confirmed! Ticket #ZK-'+Math.floor(1000+Math.random()*9000);};
+render();<\/script></body></html>`
+        },
+        {
+          id: 'pulsecare',
+          title: 'PulseCare Diagnostics & Lab',
+          tierLabel: '₹999 Business',
+          pkgId: 'business-999',
+          refName: 'PulseCare Diagnostics & Lab',
+          thumb: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=75',
+          desc: 'Medical laboratory portal with NABL/ISO trust strip, live test search, category pills, 8 discounted pathology packages, and Home Sample Collection booking modal.',
+          html: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PulseCare Diagnostics</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a}
+header{background:#0f172a;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.bar{background:#0284c7;color:#fff;font-size:.76rem;text-align:center;padding:6px;font-weight:600}
+.hero{padding:26px 16px;text-align:center;background:linear-gradient(135deg,#e0f2fe,#f0fdf4)}
+.hero h1{font-size:1.5rem;margin-bottom:6px}.search{max-width:460px;margin:12px auto 0}
+.search input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #cbd5e1;font-size:.9rem}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:12px 16px}
+.pill{padding:6px 12px;border-radius:99px;border:1px solid #cbd5e1;background:#fff;font-size:.8rem;font-weight:600;cursor:pointer}
+.pill.active{background:#0284c7;color:#fff;border-color:#0284c7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;padding:16px;max-width:960px;margin:0 auto}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.mrp{text-decoration:line-through;color:#94a3b8;font-size:.82rem;margin-right:6px}.price{font-size:1.15rem;font-weight:800;color:#0284c7}
+.btn{padding:9px 12px;border-radius:8px;border:none;background:#0284c7;color:#fff;font-weight:700;cursor:pointer;font-size:.82rem;margin-top:auto}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.7);display:none;align-items:center;justify-content:center;padding:14px}
+.modal.open{display:flex}.mbox{background:#fff;border-radius:14px;padding:18px;width:100%;max-width:400px;display:flex;flex-direction:column;gap:10px}
+.mbox input{padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px}
+footer{text-align:center;padding:20px;font-size:.8rem;color:#64748b;border-top:1px solid #e2e8f0;margin-top:16px}</style></head><body>
+<div class="bar">NABL &amp; ISO 9001 Certified Lab &bull; Free Home Sample Collection &bull; Digital Reports in 6 Hours</div>
+<header><strong>PulseCare Diagnostics</strong><span style="font-size:.8rem;color:#38bdf8">6:30 AM – 9:30 PM</span></header>
+<section class="hero"><h1>Accurate Pathology &amp; Health Checkups</h1><div class="search"><input id="q" placeholder="Search CBC, Thyroid, Lipid, Vitamin D, Liver, Kidney..."></div></section>
+<div class="pills" id="pills"><button class="pill active" data-c="All">All</button><button class="pill" data-c="Full Body">Full Body</button><button class="pill" data-c="Blood">Blood</button><button class="pill" data-c="Thyroid">Thyroid</button><button class="pill" data-c="Diabetes">Diabetes</button><button class="pill" data-c="Organ">Organ</button></div>
+<div class="grid" id="grid"></div>
+<footer>PulseCare Diagnostics &amp; Pathology Lab &bull; Trusted by 10,000+ Patients</footer>
+<div class="modal" id="modal"><div class="mbox"><h3 id="mTitle">Book Home Collection</h3><input id="pName" placeholder="Patient Full Name"><input id="pPhone" placeholder="10-digit Mobile Number"><input id="pAddr" placeholder="House / Area Address"><button class="btn" id="bookBtn">Confirm Booking</button><button class="btn" style="background:#e2e8f0;color:#0f172a" id="closeM">Cancel</button><div id="bMsg" style="color:#059669;font-size:.84rem;font-weight:700"></div></div></div>
+<script>
+const TESTS=[
+ {n:'Full Body Checkup (68 Tests)',c:'Full Body',mrp:1800,p:999,r:'Same Day'},
+ {n:'Complete Blood Count (CBC)',c:'Blood',mrp:450,p:290,r:'4 Hours'},
+ {n:'Thyroid Profile (T3, T4, TSH)',c:'Thyroid',mrp:650,p:399,r:'6 Hours'},
+ {n:'Lipid Profile (Cholesterol)',c:'Blood',mrp:600,p:380,r:'6 Hours'},
+ {n:'HbA1c (3-Month Diabetes)',c:'Diabetes',mrp:550,p:350,r:'6 Hours'},
+ {n:'Vitamin D Total (25-OH)',c:'Full Body',mrp:1100,p:649,r:'12 Hours'},
+ {n:'Liver Function Test (LFT)',c:'Organ',mrp:650,p:420,r:'6 Hours'},
+ {n:'Kidney Function Test (KFT)',c:'Organ',mrp:680,p:440,r:'6 Hours'}
+];
+let cat='All',sel='';
+function draw(){
+  const term=document.getElementById('q').value.toLowerCase();
+  const list=TESTS.filter(t=>(cat==='All'||t.c===cat)&&t.n.toLowerCase().includes(term));
+  document.getElementById('grid').innerHTML=list.map(t=>'<div class="card"><span style="font-size:.72rem;font-weight:700;color:#059669">'+t.c+' &bull; Report: '+t.r+'</span><strong>'+t.n+'</strong><div><span class="mrp">₹'+t.mrp+'</span><span class="price">₹'+t.p+'</span></div><button class="btn" onclick="openBook(\''+t.n+'\')">Book Home Collection</button></div>').join('')||'<p style="text-align:center;grid-column:1/-1;color:#64748b">No tests matched.</p>';
+}
+window.openBook=n=>{sel=n;document.getElementById('mTitle').textContent='Book: '+n;document.getElementById('bMsg').textContent='';document.getElementById('modal').classList.add('open');};
+document.getElementById('q').oninput=draw;
+document.getElementById('pills').onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('active',p===e.target));draw();}};
+document.getElementById('closeM').onclick=()=>document.getElementById('modal').classList.remove('open');
+document.getElementById('bookBtn').onclick=()=>{const id='SMP-'+Math.floor(1000+Math.random()*9000);document.getElementById('bMsg').textContent='Confirmed! Sample Reference ID: '+id+' for '+sel;};
+draw();<\/script></body></html>`
+        },
+        {
+          id: 'medcare',
+          title: 'MedCare 24x7 Pharmacy',
+          tierLabel: '₹499 Starter',
+          pkgId: 'starter-499',
+          refName: 'MedCare 24x7 Pharmacy',
+          thumb: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=900&q=75',
+          desc: 'Pharmacy storefront with 30-min express delivery banner, searchable OTC categories, live medicine order tray, and interactive Prescription Upload modal.',
+          html: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MedCare 24x7 Pharmacy</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;padding-bottom:76px}
+header{background:#065f46;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.hero{padding:24px 16px;text-align:center;background:#ecfdf5;border-bottom:1px solid #d1fae5}
+.hero h1{font-size:1.5rem;margin-bottom:6px;color:#064e3b}.btn{padding:9px 14px;border-radius:8px;border:none;background:#059669;color:#fff;font-weight:700;cursor:pointer;font-size:.82rem}
+.search{max-width:440px;margin:12px auto 0}.search input{width:100%;padding:10px 12px;border:1px solid #a7f3d0;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:16px;max-width:920px;margin:0 auto}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.tray{position:fixed;bottom:12px;left:12px;right:12px;max-width:600px;margin:0 auto;background:#064e3b;color:#fff;padding:12px 16px;border-radius:10px;display:none;justify-content:space-between;align-items:center;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:14px}
+.modal.open{display:flex}.mbox{background:#fff;border-radius:12px;padding:18px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:10px}
+footer{text-align:center;padding:20px;font-size:.8rem;color:#64748b;border-top:1px solid #e2e8f0;margin-top:16px}</style></head><body>
+<header><strong>MedCare 24x7 Pharmacy</strong><span style="font-size:.78rem">30-Min Express Delivery</span></header>
+<section class="hero"><h1>Genuine Medicines Delivered Fast</h1><p style="font-size:.85rem;color:#047857;margin-bottom:10px">Licensed Pharmacist &bull; Flat 15% Off on Regular Orders</p><button class="btn" id="rxBtn">Upload Prescription</button><div class="search"><input id="q" placeholder="Search Fever, Diabetes, Baby Care, Vitamins, First Aid..."></div></section>
+<div class="grid" id="grid"></div>
+<footer>MedCare 24x7 Pharmacy &bull; Open 24 Hours &bull; 100% Authentic Stock</footer>
+<div class="tray" id="tray"><span id="tInfo">0 items</span><button class="btn" style="background:#34d399;color:#064e3b" id="clearTray">Clear List</button></div>
+<div class="modal" id="rxModal"><div class="mbox"><h3>Upload Prescription</h3><input type="file" accept="image/*,.pdf"><input placeholder="Your 10-digit Mobile Number"><button class="btn" id="rxSubmit">Submit Prescription</button><button class="btn" style="background:#e2e8f0;color:#0f172a" id="rxClose">Close</button><div id="rxMsg" style="color:#059669;font-size:.84rem;font-weight:700"></div></div></div>
+<script>
+const MEDS=[
+ {id:1,n:'Paracetamol 650mg Strip (15 Tabs)',c:'Fever/Pain',p:34},
+ {id:2,n:'Vitamin C + Zinc Chewable',c:'Vitamins',p:45},
+ {id:3,n:'Glucometer Test Strips (25)',c:'Diabetes Care',p:640},
+ {id:4,n:'Gentle Baby Lotion 200ml',c:'Baby Care',p:185},
+ {id:5,n:'Antiseptic First Aid Kit',c:'First Aid',p:210},
+ {id:6,n:'Digital Thermometer Pro',c:'First Aid',p:195}
+];
+let bag=[];
+function draw(){const s=document.getElementById('q').value.toLowerCase();document.getElementById('grid').innerHTML=MEDS.filter(m=>m.n.toLowerCase().includes(s)||m.c.toLowerCase().includes(s)).map(m=>'<div class="card"><span style="font-size:.72rem;color:#059669;font-weight:700">'+m.c+'</span><strong>'+m.n+'</strong><div style="font-weight:800;font-size:1rem">₹'+m.p+'</div><button class="btn" onclick="addBag('+m.id+')">+ Add to List</button></div>').join('');}
+window.addBag=id=>{bag.push(MEDS.find(m=>m.id===id));const tot=bag.reduce((a,b)=>a+b.p,0);document.getElementById('tray').style.display='flex';document.getElementById('tInfo').textContent=bag.length+' item(s) | Est. ₹'+tot;};
+document.getElementById('clearTray').onclick=()=>{bag=[];document.getElementById('tray').style.display='none';};
+document.getElementById('q').oninput=draw;
+document.getElementById('rxBtn').onclick=()=>{document.getElementById('rxMsg').textContent='';document.getElementById('rxModal').classList.add('open');};
+document.getElementById('rxClose').onclick=()=>document.getElementById('rxModal').classList.remove('open');
+document.getElementById('rxSubmit').onclick=()=>{document.getElementById('rxMsg').textContent='Prescription uploaded! Pharmacist will verify within 10 mins.';};
+draw();<\/script></body></html>`
+        },
+        {
+          id: 'vertex',
+          title: 'Vertex Interior & Design Studio',
+          tierLabel: '₹350 One-Page',
+          pkgId: 'onepage-350',
+          refName: 'Vertex Interior & Design Studio',
+          thumb: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=75',
+          desc: 'Studio showcase with architectural photography, filterable project gallery, Quick-View project specs modal, and working Free Estimate calculator.',
+          html: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vertex Interior Studio</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:#111827;color:#f9fafb}
+header{padding:14px 16px;border-bottom:1px solid #1f2937;display:flex;justify-content:space-between;align-items:center}
+.hero{padding:34px 16px;text-align:center;background:linear-gradient(rgba(17,24,39,.72),rgba(17,24,39,.94)),url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=75') center/cover}
+.hero h1{font-size:1.6rem;margin-bottom:6px}.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:16px}
+.pill{padding:6px 14px;border-radius:99px;border:1px solid #374151;background:#1f2937;color:#d1d5db;cursor:pointer;font-size:.82rem}
+.pill.active{background:#818cf8;border-color:#818cf8;color:#111827;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;padding:0 16px 24px;max-width:940px;margin:0 auto}
+.card{background:#1f2937;border-radius:12px;overflow:hidden;border:1px solid #374151;cursor:pointer}
+.card img{width:100%;height:140px;object-fit:cover;background:#374151}.cbody{padding:12px}
+.est{max-width:520px;margin:0 auto 28px;background:#1f2937;border:1px solid #374151;border-radius:14px;padding:18px}
+.est input,.est select{width:100%;padding:9px;margin:6px 0 12px;border-radius:8px;border:1px solid #4b5563;background:#111827;color:#fff}
+.btn{width:100%;padding:10px;border-radius:8px;border:none;background:#818cf8;color:#111827;font-weight:800;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:14px}
+.modal.open{display:flex}.mbox{background:#1f2937;border:1px solid #374151;border-radius:14px;padding:18px;width:100%;max-width:400px}
+footer{text-align:center;padding:20px;font-size:.8rem;color:#9ca3af;border-top:1px solid #1f2937}</style></head><body>
+<header><strong>Vertex Interior Studio</strong><span style="font-size:.78rem;color:#9ca3af">Turnkey Interiors</span></header>
+<section class="hero"><h1>Thoughtful Spaces for Homes &amp; Offices</h1><p style="color:#d1d5db;font-size:.88rem">Modular Kitchens &bull; Living Rooms &bull; Commercial Showrooms</p></section>
+<div class="pills" id="pills"><button class="pill active" data-c="All">All</button><button class="pill" data-c="Residential">Residential</button><button class="pill" data-c="Kitchen">Kitchen</button><button class="pill" data-c="Commercial">Commercial</button></div>
+<div class="grid" id="grid"></div>
+<div style="padding:0 16px"><div class="est"><h3 style="margin-bottom:8px">Free Interior Cost Estimator</h3><label style="font-size:.82rem">Carpet Area (sq. ft.)</label><input type="number" id="area" value="900" min="200"><label style="font-size:.82rem">Finish Grade</label><select id="grade"><option value="1100">Essential (₹1,100/sqft)</option><option value="1650">Premium (₹1,650/sqft)</option><option value="2300">Luxury (₹2,300/sqft)</option></select><button class="btn" id="calcBtn">Calculate Estimate</button><div id="out" style="margin-top:10px;font-weight:800;color:#34d399;text-align:center"></div></div></div>
+<footer>Vertex Interior &amp; Design Studio &bull; 10-Year Material Warranty</footer>
+<div class="modal" id="pm"><div class="mbox"><h3 id="pt"></h3><p id="ps" style="color:#9ca3af;font-size:.86rem;margin:8px 0 14px"></p><button class="btn" onclick="document.getElementById('pm').classList.remove('open')">Close Specs</button></div></div>
+<script>
+const PROJS=[
+ {t:'Warm Minimalist Living Room',c:'Residential',s:'1,200 sq.ft • 45 Days • Veneer & Fluted Glass',img:'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=500&q=70'},
+ {t:'Matte Graphite Modular Kitchen',c:'Kitchen',s:'180 sq.ft • 20 Days • BWP Plywood & Quartz',img:'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=500&q=70'},
+ {t:'Boutique Studio Workspace',c:'Commercial',s:'850 sq.ft • 30 Days • Acoustic Panels & LED',img:'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=500&q=70'},
+ {t:'Master Bedroom Suite',c:'Residential',s:'320 sq.ft • 25 Days • Soft-Close Wardrobes',img:'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=500&q=70'},
+ {t:'Island Pantry & Dining',c:'Kitchen',s:'240 sq.ft • 24 Days • Acrylic Shutters',img:'https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=500&q=70'},
+ {t:'Modern Retail Showroom',c:'Commercial',s:'1,100 sq.ft • 35 Days • Custom Display Racks',img:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=500&q=70'}
+];
+let cur='All';
+function draw(){const l=cur==='All'?PROJS:PROJS.filter(x=>x.c===cur);document.getElementById('grid').innerHTML=l.map((p)=> '<div class="card" onclick="spec('+PROJS.indexOf(p)+')"><img src="'+p.img+'" alt="'+p.t+'" onerror="this.style.display=\'none\'"><div class="cbody"><div style="font-size:.74rem;color:#818cf8;font-weight:700">'+p.c+'</div><strong>'+p.t+'</strong><div style="font-size:.78rem;color:#9ca3af;margin-top:4px">Tap for Specs</div></div></div>').join('');}
+window.spec=i=>{document.getElementById('pt').textContent=PROJS[i].t;document.getElementById('ps').textContent=PROJS[i].s;document.getElementById('pm').classList.add('open');};
+document.getElementById('pills').onclick=e=>{if(e.target.dataset.c){cur=e.target.dataset.c;document.querySelectorAll('.pill').forEach(b=>b.classList.toggle('active',b===e.target));draw();}};
+document.getElementById('calcBtn').onclick=()=>{const a=Number(document.getElementById('area').value)||0;const g=Number(document.getElementById('grade').value);document.getElementById('out').textContent='Estimated Turnkey Budget: ₹'+(a*g).toLocaleString('en-IN');};
+draw();<\/script></body></html>`
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         DATA: PORTFOLIO & FAQ
+         ---------------------------------------------------------------------- */
+      const PORTFOLIO = [
+        { title: 'Neighborhood Pharmacy Portal', cat: 'healthcare', pkgId: 'starter-499', tier: 'Starter ₹499', turnaround: '2–3 Days', details: 'Searchable OTC catalog, store timings, inquiry form, and prescription upload workflow.' },
+        { title: 'Pathology & Blood Test Lab', cat: 'healthcare', pkgId: 'business-999', tier: 'Business ₹999', turnaround: '3–5 Days', details: 'Test rate directory, discounted full-body checkup packages, and home sample collection modal.' },
+        { title: 'Cloud Kitchen Digital Menu', cat: 'food', pkgId: 'pro-1999', tier: 'Professional ₹1,999', turnaround: '5–7 Days', details: 'Category tabs, veg/non-veg filters, live cart total with GST, and WhatsApp order summary.' },
+        { title: 'Local Boutique & Gift Store', cat: 'food', pkgId: 'onepage-350', tier: 'One-Page ₹350', turnaround: '2 Days', details: 'Mobile product showcase with festive offer highlights and direct WhatsApp enquiry.' },
+        { title: 'Student & Freelancer Bio Card', cat: 'services', pkgId: 'micro-50', tier: 'Micro Card ₹50', turnaround: '24 Hours', details: 'Clean digital bio link with resume link, social profiles, and direct WhatsApp button.' },
+        { title: 'Interior & Consulting Showcase', cat: 'services', pkgId: 'business-999', tier: 'Business ₹999', turnaround: '3–5 Days', details: 'Filterable project gallery, specs modal, cost estimator, and validated lead capture.' }
+      ];
+
+      const FAQS = [
+        { q: 'Are there any hidden monthly charges after paying the package price?', a: 'No. All 7 listed package prices are transparent one-time development fees. SSL-secured cloud deployment is included. Optional future updates or custom domain renewals are only charged if you request them.' },
+        { q: 'How fast will my website be delivered?', a: 'Micro Card (₹50) delivers within 24 hours, Basic Bio (₹100) in 24–36 hours, One-Page (₹350) in 2 days, Starter (₹499) in 2–3 days, Business (₹999) in 3–5 days, and Professional (₹1,999) in 5–7 days.' },
+        { q: 'How do revisions work before the website goes live?', a: 'We share a live preview link so you can test every section on your smartphone and desktop. You can request text, image, or layout refinements before final launch.' },
+        { q: 'Can I connect my own .in or .com custom domain?', a: 'Yes. Custom domain registration fees are separate from development packages, and we help connect any .in or .com domain you own at no extra setup cost.' },
+        { q: 'How do payment milestones work?', a: 'For micro plans (₹50–₹350), payment is settled once your requirements are confirmed. For larger plans (₹499+), a 50% advance starts development and the remaining 50% is due upon preview approval before final launch.' },
+        { q: 'Will my website work properly on all smartphones?', a: 'Yes. Every website is built mobile-first and tested for 360px–430px smartphones, tablets, and desktops so text, buttons, and cards never overflow horizontally.' }
+      ];
+
+      /* ----------------------------------------------------------------------
+         UTILITIES: TOAST & CLIPBOARD
+         ---------------------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        document.getElementById('toastText').textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      function copyText(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Order summary copied to clipboard.');
+        } catch (err) {
+          showToast('Unable to copy automatically.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* ----------------------------------------------------------------------
+         THEME TOGGLE & MOBILE MENU
+         ---------------------------------------------------------------------- */
+      const rootEl = document.documentElement;
+      const savedTheme = localStorage.getItem('site_theme') || 'dark';
+      rootEl.setAttribute('data-theme', savedTheme);
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const next = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        rootEl.setAttribute('data-theme', next);
+        localStorage.setItem('site_theme', next);
+      });
+
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      mobileBtn.addEventListener('click', () => {
+        const open = mobileDrawer.classList.toggle('open');
+        mobileBtn.setAttribute('aria-expanded', String(open));
+      });
+      mobileDrawer.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         PRICING & COMPARISON TABLE
+         ---------------------------------------------------------------------- */
+      const pricingGrid = document.getElementById('pricingGrid');
+      const fPackage = document.getElementById('fPackage');
+
+      const checkSvg = '<svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      const crossSvg = '<svg class="icon-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+
+      function renderPricing(filter = 'all') {
+        const list = filter === 'all' ? PACKAGES : PACKAGES.filter((p) => p.category === filter);
+        pricingGrid.innerHTML = list.map((p) => `
+          <article class="glass-card pricing-card ${p.featured ? 'featured' : ''}">
+            ${p.featured ? '<span class="popular-tag">Most Popular</span>' : ''}
+            <h3 class="pkg-name">${p.name}</h3>
+            <div class="pkg-price-row">
+              <span class="pkg-price">${p.price}</span>
+              <span class="pkg-period">${p.period}</span>
+            </div>
+            <div class="pkg-delivery">Delivery: ${p.delivery}</div>
+            <div class="pkg-list-title">Included</div>
+            <ul class="pkg-list">${p.included.map((i) => `<li>${checkSvg}<span>${i}</span></li>`).join('')}</ul>
+            <div class="pkg-list-title">Excluded</div>
+            <ul class="pkg-list">${p.excluded.map((e) => `<li>${crossSvg}<span>${e}</span></li>`).join('')}</ul>
+            <div class="pkg-actions">
+              <button type="button" class="btn btn-primary btn-sm btn-full" data-select-pkg="${p.id}">Select Package</button>
+              <button type="button" class="btn btn-emerald btn-sm btn-full" data-wa-pkg="${p.id}">Order via WhatsApp</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      document.getElementById('compareTableBody').innerHTML = PACKAGES.map((p) => `
+        <tr>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.price} ${p.period === 'onwards' ? 'onwards' : ''}</td>
+          <td>${p.delivery}</td>
+          <td>${p.included[0]}</td>
+          <td>Included</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('compareToggle').addEventListener('click', (e) => {
+        const body = document.getElementById('compareBody');
+        const open = body.classList.toggle('open');
+        e.currentTarget.setAttribute('aria-expanded', String(open));
+      });
+
+      document.querySelectorAll('[data-pkg-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-pkg-filter]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderPricing(btn.dataset.pkgFilter);
+        });
+      });
+
+      fPackage.innerHTML = PACKAGES.map((p) => `<option value="${p.id}">${p.name} — ${p.price}${p.period === 'onwards' ? ' onwards' : ''}</option>`).join('');
+
+      let currentPkg = PACKAGES[3];
+
+      function syncPackageSummary(pkgId, scrollToForm = false) {
+        const pkg = PACKAGES.find((p) => p.id === pkgId) || PACKAGES[3];
+        currentPkg = pkg;
+        fPackage.value = pkg.id;
+        const priceLabel = pkg.period === 'onwards' ? `${pkg.price} onwards` : pkg.price;
+        document.getElementById('summaryPkgTitle').textContent = `${pkg.name} — ${priceLabel}`;
+        document.getElementById('summaryPkgMeta').textContent = `Delivery: ${pkg.delivery} | SSL Cloud Deployment Included`;
+        document.getElementById('summaryPkgDesc').textContent = pkg.summary;
+
+        if (scrollToForm) {
+          const card = document.getElementById('orderFormCard');
+          document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+          card.classList.add('pulse');
+          setTimeout(() => card.classList.remove('pulse'), 1400);
+          showToast(`${pkg.name} (${priceLabel}) selected.`);
+        }
+      }
+
+      pricingGrid.addEventListener('click', (e) => {
+        const selBtn = e.target.closest('[data-select-pkg]');
+        if (selBtn) {
+          syncPackageSummary(selBtn.dataset.selectPkg, true);
+          return;
+        }
+        const waBtn = e.target.closest('[data-wa-pkg]');
+        if (waBtn) {
+          const pkg = PACKAGES.find((p) => p.id === waBtn.dataset.waPkg);
+          if (pkg) {
+            const pLabel = pkg.period === 'onwards' ? `${pkg.price} onwards` : pkg.price;
+            openWhatsApp(`Hello, I would like to order the ${pkg.name} (${pLabel}) website package. Please share the next steps.`);
+          }
+        }
+      });
+
+      fPackage.addEventListener('change', () => syncPackageSummary(fPackage.value, false));
+
+      document.getElementById('summaryWaBtn').addEventListener('click', () => {
+        const pLabel = currentPkg.period === 'onwards' ? `${currentPkg.price} onwards` : currentPkg.price;
+        openWhatsApp(`Hello, I am interested in the ${currentPkg.name} (${pLabel}) package. Please help me get started.`);
+      });
+
+      document.getElementById('deskWaBtn').addEventListener('click', () => {
+        openWhatsApp('Hello, I would like to discuss a website project. Please share available packages and timeline.');
+      });
+
+      /* Discreet Click-to-Reveal Support Line */
+      document.getElementById('revealSupportBtn').addEventListener('click', (e) => {
+        const box = document.getElementById('supportRevealBox');
+        const btn = e.currentTarget;
+        if (!box.classList.contains('revealed')) {
+          const formatted = getFormattedSupport();
+          box.innerHTML = `<a href="tel:+${getWA()}" style="color:var(--accent-emerald);text-decoration:underline;">Call ${formatted}</a>`;
+          box.classList.add('revealed');
+          btn.setAttribute('aria-expanded', 'true');
+        } else {
+          box.classList.remove('revealed');
+          box.innerHTML = '';
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         INTERACTIVE DEMOS & PREVIEW MODAL
+         ---------------------------------------------------------------------- */
+      let activeDemo = null;
+      document.getElementById('demoGrid').innerHTML = DEMOS.map((d) => `
+        <article class="glass-card demo-card">
+          <div class="demo-thumb">
+            <img src="${d.thumb}" alt="${d.title}" loading="lazy" onerror="this.style.display='none'" />
+            <div class="demo-thumb-overlay"><span class="tier-badge">${d.tierLabel}</span></div>
+          </div>
+          <div class="demo-body">
+            <h3 class="demo-title">${d.title}</h3>
+            <p class="demo-desc">${d.desc}</p>
+            <div class="demo-actions">
+              <button type="button" class="btn btn-primary btn-sm btn-full" data-launch-demo="${d.id}">Launch Live Demo</button>
+              <button type="button" class="btn btn-secondary btn-sm btn-full" data-similar-demo="${d.id}">Build Similar</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      function openDemoModal(demoId) {
+        const demo = DEMOS.find((d) => d.id === demoId);
+        if (!demo) return;
+        activeDemo = demo;
+        document.getElementById('demoModalTitle').textContent = demo.title;
+        document.getElementById('demoModalTier').textContent = demo.tierLabel;
+        const iframe = document.getElementById('demoIframe');
+        iframe.style.width = '100%';
+        iframe.srcdoc = demo.html;
+        document.querySelectorAll('.vp-btn').forEach((b) => b.classList.toggle('active', b.dataset.vp === '100%'));
+        document.getElementById('demoModal').classList.add('open');
+      }
+
+      document.getElementById('demoGrid').addEventListener('click', (e) => {
+        const launch = e.target.closest('[data-launch-demo]');
+        if (launch) openDemoModal(launch.dataset.launchDemo);
+        const sim = e.target.closest('[data-similar-demo]');
+        if (sim) {
+          const d = DEMOS.find((x) => x.id === sim.dataset.similarDemo);
+          if (d) {
+            document.getElementById('fRefDemo').value = d.refName;
+            syncPackageSummary(d.pkgId, true);
+          }
+        }
+      });
+
+      document.querySelectorAll('.vp-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.vp-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('demoIframe').style.width = btn.dataset.vp;
+        });
+      });
+
+      document.getElementById('openDemoNewTab').addEventListener('click', () => {
+        if (!activeDemo) return;
+        const blob = new Blob([activeDemo.html], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('buildSimilarBtn').addEventListener('click', () => {
+        if (!activeDemo) return;
+        document.getElementById('demoModal').classList.remove('open');
+        document.getElementById('fRefDemo').value = activeDemo.refName;
+        syncPackageSummary(activeDemo.pkgId, true);
+      });
+
+      /* ----------------------------------------------------------------------
+         PORTFOLIO & FAQ
+         ---------------------------------------------------------------------- */
+      const portfolioGrid = document.getElementById('portfolioGrid');
+      function renderPortfolio(filter = 'all') {
+        const list = filter === 'all' ? PORTFOLIO : PORTFOLIO.filter((p) => p.cat === filter);
+        portfolioGrid.innerHTML = list.map((p) => `
+          <article class="glass-card info-card">
+            <span class="tier-badge" style="width:fit-content;">${p.tier}</span>
+            <h3>${p.title}</h3>
+            <p class="demo-desc" style="margin:0;">${p.details}</p>
+            <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px;">
+              <button type="button" class="btn btn-secondary btn-sm" data-inspect-port="${PORTFOLIO.indexOf(p)}">Project Details</button>
+              <button type="button" class="btn btn-primary btn-sm" data-req-port="${p.pkgId}">Request Similar Build</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      document.getElementById('portfolioFilters').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-port-filter]');
+        if (!btn) return;
+        document.querySelectorAll('[data-port-filter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPortfolio(btn.dataset.portFilter);
+      });
+
+      portfolioGrid.addEventListener('click', (e) => {
+        const insp = e.target.closest('[data-inspect-port]');
+        if (insp) {
+          const p = PORTFOLIO[Number(insp.dataset.inspectPort)];
+          document.getElementById('infoModalTitle').textContent = p.title;
+          document.getElementById('infoModalBody').innerHTML = `
+            <div><span class="tier-badge">${p.tier}</span> <span class="tier-badge" style="margin-left:6px;">Delivery: ${p.turnaround}</span></div>
+            <p>${p.details}</p>
+            <p>Includes mobile-first layout, WhatsApp enquiry flow, and SSL-secured cloud deployment.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="modalReqSimilar">Request Similar Build</button>
+          `;
+          document.getElementById('infoModal').classList.add('open');
+          document.getElementById('modalReqSimilar').onclick = () => {
+            document.getElementById('infoModal').classList.remove('open');
+            syncPackageSummary(p.pkgId, true);
+          };
+          return;
+        }
+        const req = e.target.closest('[data-req-port]');
+        if (req) syncPackageSummary(req.dataset.reqPort, true);
+      });
+
+      document.getElementById('faqList').innerHTML = FAQS.map((f, i) => `
+        <div class="glass-card faq-item ${i === 0 ? 'open' : ''}">
+          <button type="button" class="faq-btn" aria-expanded="${i === 0}">
+            <span>${f.q}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-ans">${f.a}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('faqList').addEventListener('click', (e) => {
+        const btn = e.target.closest('.faq-btn');
+        if (!btn) return;
+        const item = btn.parentElement;
+        const open = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+
+      /* ----------------------------------------------------------------------
+         LEGAL MODALS & ESCAPE KEY
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll('[data-legal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isPrivacy = btn.dataset.legal === 'privacy';
+          document.getElementById('infoModalTitle').textContent = isPrivacy ? 'Privacy Policy' : 'Terms of Service';
+          document.getElementById('infoModalBody').innerHTML = isPrivacy
+            ? '<p>Information entered in the Order Desk form is used solely to prepare your local order receipt, PDF summary, and WhatsApp project brief. We do not store, sell, or share your contact details with third-party marketers.</p>'
+            : '<p>All listed package prices are one-time development fees covering design, mobile-first layout, and SSL-secured cloud deployment. Custom domain registration fees and external paid APIs are excluded unless agreed separately.</p>';
+          document.getElementById('infoModal').classList.add('open');
+        });
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => document.getElementById(btn.dataset.closeModal).classList.remove('open'));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach((bg) => {
+        bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         ZERO-DEPENDENCY PURE VANILLA JS PDF 1.4 RECEIPT GENERATOR
+         ---------------------------------------------------------------------- */
+      function sanitizePdf(str) {
+        return String(str || '')
+          .replace(/₹/g, 'Rs. ')
+          .replace(/[–—]/g, '-')
+          .replace(/[‘’]/g, "'")
+          .replace(/[“”]/g, '"')
+          .replace(/[^\x20-\x7E]/g, ' ')
+          .replace(/\\/g, '\\\\')
+          .replace(/\(/g, '\\(')
+          .replace(/\)/g, '\\)');
+      }
+
+      function wrapPdf(str, maxChars) {
+        const clean = String(str || '').replace(/\s+/g, ' ').trim();
+        if (!clean) return ['-'];
+        const words = clean.split(' ');
+        const lines = [];
+        let cur = '';
+        words.forEach((w) => {
+          if ((cur + ' ' + w).trim().length <= maxChars) {
+            cur = (cur + ' ' + w).trim();
+          } else {
+            if (cur) lines.push(cur);
+            cur = w.length > maxChars ? w.slice(0, maxChars) : w;
+          }
+        });
+        if (cur) lines.push(cur);
+        return lines;
+      }
+
+      function generateOrderPdf(data) {
+        const cmds = [];
+        const add = (s) => cmds.push(s);
+
+        add('0.04 0.07 0.14 rg');
+        add('0 742 595 100 re f');
+        add('0.39 0.40 0.95 rg');
+        add('0 738 595 4 re f');
+
+        add('1 1 1 rg');
+        add('BT /F2 18 Tf 44 798 Td (ORDER CONFIRMATION RECEIPT) Tj ET');
+        add('0.78 0.84 0.94 rg');
+        add(`BT /F1 11 Tf 44 774 Td (Order Reference: ${sanitizePdf(data.ref)}) Tj ET`);
+        add(`BT /F1 10 Tf 44 756 Td (Timestamp (IST): ${sanitizePdf(data.dateStr)}) Tj ET`);
+
+        const rows = [
+          ['Client Name', data.name],
+          ['Client Mobile', data.phone],
+          ['Business Type', data.bizType],
+          ['Selected Package', data.pkgName],
+          ['Package Price', data.priceAscii],
+          ['Delivery Window', data.delivery],
+          ['Reference Demo', data.refDemo]
+        ];
+
+        let y = 702;
+        rows.forEach(([label, val]) => {
+          add('0.40 0.45 0.53 rg');
+          add(`BT /F2 9.5 Tf 44 ${y} Td (${sanitizePdf(label)}) Tj ET`);
+          add('0.06 0.09 0.16 rg');
+          add(`BT /F1 10 Tf 195 ${y} Td (${sanitizePdf(val)}) Tj ET`);
+          add('0.88 0.91 0.94 RG 0.6 w');
+          add(`44 ${y - 10} m 551 ${y - 10} l S`);
+          y -= 30;
+        });
+
+        add('0.40 0.45 0.53 rg');
+        add(`BT /F2 9.5 Tf 44 ${y} Td (Project Brief) Tj ET`);
+        const detailLines = wrapPdf(data.notes, 58).slice(0, 7);
+        let dy = y;
+        add('0.06 0.09 0.16 rg');
+        detailLines.forEach((ln) => {
+          add(`BT /F1 9.5 Tf 195 ${dy} Td (${sanitizePdf(ln)}) Tj ET`);
+          dy -= 15;
+        });
+
+        const boxTop = Math.min(dy - 24, 340);
+        add('0.93 0.99 0.96 rg');
+        add(`44 ${boxTop - 68} 507 68 re f`);
+        add('0.06 0.73 0.51 RG 1 w');
+        add(`44 ${boxTop - 68} 507 68 re S`);
+        add('0.02 0.37 0.27 rg');
+        add(`BT /F2 10.5 Tf 60 ${boxTop - 22} Td (ORDER SUMMARY NOTE) Tj ET`);
+        add('0.08 0.20 0.16 rg');
+        add(`BT /F1 9.5 Tf 60 ${boxTop - 40} Td (Share this Order Reference on WhatsApp to begin your project immediately.) Tj ET`);
+        add(`BT /F1 9.5 Tf 60 ${boxTop - 55} Td (Order Desk Hours: Daily, 9:00 AM - 9:00 PM IST.) Tj ET`);
+
+        add('0.88 0.91 0.94 RG 0.8 w');
+        add('44 62 m 551 62 l S');
+        add('0.40 0.45 0.53 rg');
+        add('BT /F1 9 Tf 44 44 Td (SSL-Secured Cloud Deployment Included  |  (c) 2026 All Rights Reserved.) Tj ET');
+
+        const streamStr = cmds.join('\n');
+        const encoder = new TextEncoder();
+        const streamBytes = encoder.encode(streamStr);
+
+        const objects = [
+          '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+          '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+          '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n',
+          '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+          '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n',
+          `6 0 obj\n<< /Length ${streamBytes.length} >>\nstream\n${streamStr}\nendstream\nendobj\n`
+        ];
+
+        const chunks = [];
+        const offsets = [0];
+        let bytePos = 0;
+        const pushStr = (s) => { const b = encoder.encode(s); chunks.push(b); bytePos += b.length; };
+
+        pushStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+        objects.forEach((obj) => { offsets.push(bytePos); pushStr(obj); });
+        const xrefPos = bytePos;
+        pushStr(`xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`);
+        for (let i = 1; i < offsets.length; i++) {
+          pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+        }
+        pushStr(`trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+        const blob = new Blob(chunks, { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Order-Receipt-${data.ref}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        showToast(`Downloaded Order-Receipt-${data.ref}.pdf`);
+      }
+
+      /* ----------------------------------------------------------------------
+         ORDER FORM VALIDATION & RECEIPT GENERATION
+         ---------------------------------------------------------------------- */
+      function validateAndCollect() {
+        const nameEl = document.getElementById('fName');
+        const phoneEl = document.getElementById('fPhone');
+        const bizEl = document.getElementById('fBizType');
+        const notesEl = document.getElementById('fNotes');
+
+        let valid = true;
+        const setErr = (el, id, msg) => {
+          document.getElementById(id).textContent = msg;
+          el.classList.toggle('invalid', Boolean(msg));
+          if (msg) valid = false;
+        };
+
+        const nameVal = nameEl.value.trim();
+        setErr(nameEl, 'errName', nameVal.length < 2 ? 'Please enter your full name.' : '');
+
+        const cleanPhone = phoneEl.value.replace(/[\s\-+]/g, '').replace(/^91(?=\d{10}$)/, '');
+        setErr(phoneEl, 'errPhone', /^[6-9]\d{9}$/.test(cleanPhone) ? '' : 'Enter a valid 10-digit Indian mobile number.');
+
+        setErr(bizEl, 'errBizType', bizEl.value ? '' : 'Please select your business category.');
+        setErr(notesEl, 'errNotes', notesEl.value.trim().length < 5 ? 'Please enter brief project details.' : '');
+
+        if (!valid) {
+          showToast('Please fix the highlighted fields.');
+          return null;
+        }
+
+        const pkg = PACKAGES.find((p) => p.id === fPackage.value) || PACKAGES[3];
+        const priceLabel = pkg.period === 'onwards' ? `${pkg.price} onwards` : pkg.price;
+        const ref = 'ORD-2026-' + Math.floor(1000 + Math.random() * 9000);
+        const dateStr = new Date().toLocaleString('en-IN', {
+          day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true
+        });
+
+        return {
+          ref,
+          dateStr,
+          name: nameVal,
+          phone: `+91 ${cleanPhone}`,
+          bizType: bizEl.value,
+          pkgName: pkg.name,
+          priceLabel,
+          priceAscii: pkg.priceAscii,
+          delivery: pkg.delivery,
+          refDemo: document.getElementById('fRefDemo').value,
+          notes: notesEl.value.trim()
+        };
+      }
+
+      function buildOrderSummaryText(data) {
+        return [
+          `Order Ref: ${data.ref}`,
+          `Timestamp: ${data.dateStr}`,
+          `Client Name: ${data.name}`,
+          `Client Mobile: ${data.phone}`,
+          `Business Type: ${data.bizType}`,
+          `Selected Package: ${data.pkgName} (${data.priceLabel})`,
+          `Delivery Window: ${data.delivery}`,
+          `Reference Demo: ${data.refDemo}`,
+          `Project Brief: ${data.notes}`
+        ].join('\n');
+      }
+
+      let lastOrderData = null;
+
+      document.getElementById('orderForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = validateAndCollect();
+        if (!data) return;
+
+        lastOrderData = data;
+        const summary = buildOrderSummaryText(data);
+
+        document.getElementById('orderRefId').textContent = data.ref;
+        const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const rows = [
+          ['Order Ref', data.ref],
+          ['Timestamp', data.dateStr],
+          ['Client Name', data.name],
+          ['Client Mobile', data.phone],
+          ['Business Type', data.bizType],
+          ['Selected Package', `${data.pkgName} — ${data.priceLabel}`],
+          ['Delivery Window', data.delivery],
+          ['Reference Demo', data.refDemo],
+          ['Project Brief', data.notes]
+        ];
+
+        document.getElementById('receiptGrid').innerHTML = rows
+          .map(([k, v]) => `<div class="receipt-row"><span class="receipt-label">${k}</span><span class="receipt-val">${esc(v)}</span></div>`)
+          .join('');
+
+        document.getElementById('confirmationCard').classList.add('show');
+        document.getElementById('sendReceiptWaBtn').onclick = () => openWhatsApp(`New Website Order Request\n\n${summary}`);
+        document.getElementById('downloadPdfBtn').onclick = () => generateOrderPdf(lastOrderData);
+        document.getElementById('copyReceiptBtn').onclick = () => copyText(summary);
+        showToast(`Order ${data.ref} ready.`);
+      });
+
+      document.getElementById('directWaFormBtn').addEventListener('click', () => {
+        const data = validateAndCollect();
+        if (!data) return;
+        const summary = buildOrderSummaryText(data);
+        openWhatsApp(`New Website Order Request\n\n${summary}`);
+      });
+
+      /* ----------------------------------------------------------------------
+         INITIAL RENDER
+         ---------------------------------------------------------------------- */
+      renderPricing('all');
+      renderPortfolio('all');
+      syncPackageSummary('starter-499', false);
+    })();
+  </script>
+</body>
+</html>
